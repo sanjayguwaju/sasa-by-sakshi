@@ -7,8 +7,8 @@ type OrderSummaryProps = {
 
 const OrderSummary = ({ order }: OrderSummaryProps) => {
   const getAmount = (amount?: number | null) => {
-    if (!amount) {
-      return
+    if (amount === undefined || amount === null) {
+      return "—"
     }
 
     return convertToLocale({
@@ -18,39 +18,63 @@ const OrderSummary = ({ order }: OrderSummaryProps) => {
   }
 
   return (
-    <div>
-      <h2 className="text-base-semi">Order Summary</h2>
-      <div className="text-small-regular text-ui-fg-base my-2">
-        <div className="flex items-center justify-between text-base-regular text-ui-fg-base mb-2">
+    <div className="bg-[#faf9f7] border border-gray-200/80 rounded-2xl p-6 sm:p-7">
+      <div className="flex items-center gap-2 mb-4 pb-3 border-b border-gray-200/60">
+        <span className="w-1.5 h-1.5 rounded-full bg-[#cda434]" />
+        <h3
+          className="text-base sm:text-lg font-bold uppercase tracking-wider text-black"
+          style={{ fontFamily: "'Georgia', 'Times New Roman', serif" }}
+        >
+          Payment Summary
+        </h3>
+      </div>
+
+      <div className="space-y-3 text-xs sm:text-sm text-gray-600">
+        <div className="flex items-center justify-between">
           <span>Subtotal</span>
-          <span>{getAmount(order.subtotal)}</span>
+          <span className="font-medium text-gray-900">{getAmount(order.subtotal)}</span>
         </div>
-        <div className="flex flex-col gap-y-1">
-          {order.discount_total > 0 && (
-            <div className="flex items-center justify-between">
-              <span>Discount</span>
-              <span>- {getAmount(order.discount_total)}</span>
-            </div>
-          )}
-          {order.gift_card_total > 0 && (
-            <div className="flex items-center justify-between">
-              <span>Discount</span>
-              <span>- {getAmount(order.gift_card_total)}</span>
-            </div>
-          )}
-          <div className="flex items-center justify-between">
-            <span>Shipping</span>
-            <span>{getAmount(order.shipping_total)}</span>
+
+        {order.discount_total > 0 && (
+          <div className="flex items-center justify-between text-emerald-700">
+            <span>Special Atelier Discount</span>
+            <span className="font-semibold">- {getAmount(order.discount_total)}</span>
           </div>
-          <div className="flex items-center justify-between">
-            <span>Taxes</span>
-            <span>{getAmount(order.tax_total)}</span>
+        )}
+
+        {order.gift_card_total > 0 && (
+          <div className="flex items-center justify-between text-emerald-700">
+            <span>Gift Card Balance</span>
+            <span className="font-semibold">- {getAmount(order.gift_card_total)}</span>
           </div>
+        )}
+
+        <div className="flex items-center justify-between">
+          <span>Courier Shipping</span>
+          <span className="font-medium text-gray-900">
+            {order.shipping_total === 0 ? "Free Delivery" : getAmount(order.shipping_total)}
+          </span>
         </div>
-        <div className="h-px w-full border-b border-gray-200 border-dashed my-4" />
-        <div className="flex items-center justify-between text-base-regular text-ui-fg-base mb-2">
-          <span>Total</span>
-          <span>{getAmount(order.total)}</span>
+
+        {order.tax_total > 0 && (
+          <div className="flex items-center justify-between">
+            <span>Applicable Taxes</span>
+            <span className="font-medium text-gray-900">{getAmount(order.tax_total)}</span>
+          </div>
+        )}
+
+        <div className="pt-4 mt-4 border-t border-gray-200/80 flex items-baseline justify-between text-sm sm:text-base">
+          <span className="font-bold uppercase tracking-wider text-gray-900">
+            Total Amount
+          </span>
+          <div className="text-right">
+            <span className="text-lg sm:text-xl font-bold text-gray-900 tracking-tight block">
+              {getAmount(order.total)}
+            </span>
+            <span className="text-[10px] text-gray-400 uppercase tracking-wider">
+              {order.currency_code?.toUpperCase()} · All Taxes Included
+            </span>
+          </div>
         </div>
       </div>
     </div>

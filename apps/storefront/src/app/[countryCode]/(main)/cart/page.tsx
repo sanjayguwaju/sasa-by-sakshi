@@ -5,8 +5,9 @@ import { Metadata } from "next"
 import { notFound } from "next/navigation"
 
 export const metadata: Metadata = {
-  title: "Cart",
-  description: "View your cart",
+  title: "Shopping Bag | Sasa by Sakshi",
+  description:
+    "Review your curated handcrafted kurthas, sets, and luxury accessories in your Sasa by Sakshi shopping bag.",
 }
 
 export default async function Cart() {

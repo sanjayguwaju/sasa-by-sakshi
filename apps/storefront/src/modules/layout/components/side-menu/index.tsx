@@ -8,6 +8,7 @@ import { Fragment, useState } from "react"
 import CountrySelect from "../country-select"
 import LanguageSelect from "../language-select"
 import { Locale } from "@lib/data/locales"
+import { Sparkles } from "lucide-react"
 
 type SideMenuProps = {
   regions: HttpTypes.StoreRegion[] | null
@@ -190,9 +191,9 @@ const SideMenu = ({ regions, locales, currentLocale }: SideMenuProps) => {
             </div>
 
             {/* Quick Nepal Trust Banner */}
-            <div className="mx-2 p-3 bg-[#faf9f6] border border-gray-100 rounded-sm">
+            <div className="mx-2 p-3 bg-[#faf9f6] border border-amber-200/60 rounded-xl">
               <div className="flex items-center gap-2 mb-1">
-                <span className="text-sm">🇳🇵</span>
+                <Sparkles className="w-3.5 h-3.5 text-[#cda434]" />
                 <span className="text-[10px] font-bold uppercase tracking-wider text-black">
                   Cash on Delivery
                 </span>

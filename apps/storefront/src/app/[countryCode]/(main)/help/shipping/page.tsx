@@ -1,4 +1,5 @@
 import { Metadata } from "next"
+import { Zap, Truck, Plane } from "lucide-react"
 
 export const metadata: Metadata = {
   title: "Delivery & Shipping | Sasa by Sakshi",
@@ -27,8 +28,10 @@ export default function ShippingPage() {
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
-        <div className="p-6 bg-[#faf9f6] border border-gray-200">
-          <span className="text-2xl mb-2 block">🛵</span>
+        <div className="p-6 bg-[#faf9f6] border border-gray-200 rounded-xl">
+          <div className="w-10 h-10 rounded-full bg-amber-50 border border-amber-200/60 flex items-center justify-center mb-3">
+            <Zap className="w-5 h-5 text-[#cda434]" />
+          </div>
           <h3 className="text-sm font-bold uppercase tracking-wider text-black mb-1">
             Inside Ring Road (Kathmandu)
           </h3>
@@ -38,8 +41,10 @@ export default function ShippingPage() {
           </p>
         </div>
 
-        <div className="p-6 bg-[#faf9f6] border border-gray-200">
-          <span className="text-2xl mb-2 block">🚗</span>
+        <div className="p-6 bg-[#faf9f6] border border-gray-200 rounded-xl">
+          <div className="w-10 h-10 rounded-full bg-amber-50 border border-amber-200/60 flex items-center justify-center mb-3">
+            <Truck className="w-5 h-5 text-[#cda434]" />
+          </div>
           <h3 className="text-sm font-bold uppercase tracking-wider text-black mb-1">
             Outside Ring Road
           </h3>
@@ -49,8 +54,10 @@ export default function ShippingPage() {
           </p>
         </div>
 
-        <div className="p-6 bg-[#faf9f6] border border-gray-200">
-          <span className="text-2xl mb-2 block">✈️</span>
+        <div className="p-6 bg-[#faf9f6] border border-gray-200 rounded-xl">
+          <div className="w-10 h-10 rounded-full bg-amber-50 border border-amber-200/60 flex items-center justify-center mb-3">
+            <Plane className="w-5 h-5 text-[#cda434]" />
+          </div>
           <h3 className="text-sm font-bold uppercase tracking-wider text-black mb-1">
             Outside Valley (Major Cities)
           </h3>

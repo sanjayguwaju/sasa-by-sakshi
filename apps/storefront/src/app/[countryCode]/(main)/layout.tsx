@@ -9,6 +9,8 @@ import Footer from "@modules/layout/templates/footer"
 import Nav from "@modules/layout/templates/nav"
 import FreeShippingPriceNudge from "@modules/shipping/components/free-shipping-price-nudge"
 import DiscountPopup from "@modules/common/components/discount-popup"
+import CartDrawer from "@modules/layout/components/cart-drawer"
+import { CartDrawerProvider } from "@lib/context/cart-drawer-context"
 
 export const metadata: Metadata = {
   metadataBase: new URL(getBaseURL()),
@@ -26,7 +28,7 @@ export default async function PageLayout(props: { children: React.ReactNode }) {
   }
 
   return (
-    <>
+    <CartDrawerProvider>
       <Nav />
       {customer && cart && (
         <CartMismatchBanner customer={customer} cart={cart} />
@@ -41,7 +43,8 @@ export default async function PageLayout(props: { children: React.ReactNode }) {
       )}
       {props.children}
       <DiscountPopup />
+      <CartDrawer cart={cart} />
       <Footer />
-    </>
+    </CartDrawerProvider>
   )
 }

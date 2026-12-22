@@ -2,6 +2,7 @@ import { Metadata } from "next"
 import { listCategories } from "@lib/data/categories"
 import { getRegion } from "@lib/data/regions"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
+import { Sparkles } from "lucide-react"
 
 export const metadata: Metadata = {
   title: "Categories — Sasa by Sakshi",
@@ -99,8 +100,10 @@ export default async function CategoriesPage(props: Props) {
             })}
           </div>
         ) : (
-          <div className="py-20 text-center flex flex-col items-center justify-center bg-[#faf9f6] rounded-sm border border-gray-100 p-8 mb-16">
-            <span className="text-3xl mb-3">✨</span>
+          <div className="py-20 text-center flex flex-col items-center justify-center bg-[#faf9f6] rounded-xl border border-neutral-200/80 p-8 mb-16">
+            <div className="w-12 h-12 rounded-full bg-amber-50 border border-amber-200/60 flex items-center justify-center mb-4">
+              <Sparkles className="w-6 h-6 text-[#cda434]" />
+            </div>
             <h3 
               className="text-xl font-bold tracking-tight text-black mb-2"
               style={{ fontFamily: "'Georgia', 'Times New Roman', serif" }}

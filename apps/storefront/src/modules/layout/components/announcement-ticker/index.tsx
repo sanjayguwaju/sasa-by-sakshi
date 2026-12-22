@@ -1,38 +1,39 @@
 "use client"
 
 import React, { useEffect, useState } from "react"
+import { Truck, Sparkles, ShieldCheck, Scissors, ChevronLeft, ChevronRight, Check } from "lucide-react"
 
 interface Announcement {
   id: string
   text: string
   highlight?: string
   code?: string
-  icon: string
+  icon: React.ReactNode
 }
 
 const ANNOUNCEMENTS: Announcement[] = [
   {
     id: "delivery",
-    icon: "🚚",
+    icon: <Truck className="w-3.5 h-3.5 text-[#f5d061] shrink-0" />,
     text: "Free Delivery inside Kathmandu Valley on orders over Rs. 3,000",
     highlight: "Free Delivery",
   },
   {
     id: "coupon",
-    icon: "✨",
+    icon: <Sparkles className="w-3.5 h-3.5 text-[#f5d061] shrink-0" />,
     text: "Special Welcome Offer: Use coupon",
     highlight: "FESTIVE10",
     code: "FESTIVE10",
   },
   {
     id: "payments",
-    icon: "🇳🇵",
+    icon: <ShieldCheck className="w-3.5 h-3.5 text-[#f5d061] shrink-0" />,
     text: "Cash on Delivery (COD) & eSewa accepted nationwide across Nepal",
     highlight: "Cash on Delivery",
   },
   {
     id: "tailoring",
-    icon: "👗",
+    icon: <Scissors className="w-3.5 h-3.5 text-[#f5d061] shrink-0" />,
     text: "Custom Stitching & Tailoring available for all Kurtha sets",
     highlight: "Custom Stitching",
   },
@@ -77,9 +78,7 @@ export default function AnnouncementTicker() {
           className="text-white/40 hover:text-white transition-colors p-1"
           aria-label="Previous announcement"
         >
-          <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
-            <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
-          </svg>
+          <ChevronLeft className="w-3 h-3" />
         </button>
 
         {/* Active Announcement Content */}
@@ -88,7 +87,7 @@ export default function AnnouncementTicker() {
             key={current.id}
             className="flex items-center justify-center gap-2 animate-fadeIn transition-all duration-300"
           >
-            <span className="text-xs">{current.icon}</span>
+            {current.icon}
             <span className="text-white/90">
               {current.text}{" "}
               {current.code ? (
@@ -99,8 +98,15 @@ export default function AnnouncementTicker() {
                   title="Click to copy code"
                 >
                   <span>{current.code}</span>
-                  <span className="text-[9px] bg-white/10 px-1 py-0.2 rounded text-white/80">
-                    {copied ? "✓ Copied!" : "Copy"}
+                  <span className="text-[9px] bg-white/10 px-1 py-0.5 rounded text-white/80 inline-flex items-center gap-0.5">
+                    {copied ? (
+                      <>
+                        <Check className="w-2.5 h-2.5 text-emerald-400" />
+                        <span>Copied!</span>
+                      </>
+                    ) : (
+                      "Copy"
+                    )}
                   </span>
                 </button>
               ) : current.highlight ? (
@@ -116,9 +122,7 @@ export default function AnnouncementTicker() {
           className="text-white/40 hover:text-white transition-colors p-1"
           aria-label="Next announcement"
         >
-          <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
-            <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
-          </svg>
+          <ChevronRight className="w-3 h-3" />
         </button>
       </div>
     </div>

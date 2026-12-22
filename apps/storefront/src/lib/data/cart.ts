@@ -344,6 +344,9 @@ export async function setAddresses(currentState: unknown, formData: FormData) {
       throw new Error("No existing cart found when setting addresses")
     }
 
+    const shippingCountry = (formData.get("shipping_address.country_code") as string)?.toLowerCase()
+    const shippingPostal = (formData.get("shipping_address.postal_code") as string)?.trim()
+
     const data = {
       shipping_address: {
         first_name: formData.get("shipping_address.first_name"),
@@ -351,7 +354,7 @@ export async function setAddresses(currentState: unknown, formData: FormData) {
         address_1: formData.get("shipping_address.address_1"),
         address_2: "",
         company: formData.get("shipping_address.company"),
-        postal_code: formData.get("shipping_address.postal_code"),
+        postal_code: shippingPostal || (shippingCountry === "np" || !shippingCountry ? "44600" : "00000"),
         city: formData.get("shipping_address.city"),
         country_code: formData.get("shipping_address.country_code"),
         province: formData.get("shipping_address.province"),
@@ -363,19 +366,23 @@ export async function setAddresses(currentState: unknown, formData: FormData) {
     const sameAsBilling = formData.get("same_as_billing")
     if (sameAsBilling === "on") data.billing_address = data.shipping_address
 
-    if (sameAsBilling !== "on")
+    if (sameAsBilling !== "on") {
+      const billingCountry = (formData.get("billing_address.country_code") as string)?.toLowerCase()
+      const billingPostal = (formData.get("billing_address.postal_code") as string)?.trim()
+
       data.billing_address = {
         first_name: formData.get("billing_address.first_name"),
         last_name: formData.get("billing_address.last_name"),
         address_1: formData.get("billing_address.address_1"),
         address_2: "",
         company: formData.get("billing_address.company"),
-        postal_code: formData.get("billing_address.postal_code"),
+        postal_code: billingPostal || (billingCountry === "np" || !billingCountry ? "44600" : "00000"),
         city: formData.get("billing_address.city"),
         country_code: formData.get("billing_address.country_code"),
         province: formData.get("billing_address.province"),
         phone: formData.get("billing_address.phone"),
       }
+    }
     await updateCart(data)
   } catch (e: any) {
     return e.message

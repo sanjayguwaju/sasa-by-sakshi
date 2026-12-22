@@ -1,5 +1,6 @@
 import { Button, Container, Text } from "@modules/common/components/ui"
 import { cookies as nextCookies } from "next/headers"
+import { Sparkles } from "lucide-react"
 
 async function ProductOnboardingCta() {
   const cookies = await nextCookies()
@@ -13,8 +14,9 @@ async function ProductOnboardingCta() {
   return (
     <Container className="max-w-4xl h-full bg-ui-bg-subtle w-full p-8">
       <div className="flex flex-col gap-y-4 center">
-        <Text className="text-ui-fg-base text-xl">
-          Your demo product was successfully created! 🎉
+        <Text className="text-ui-fg-base text-xl inline-flex items-center gap-2">
+          <span>Your demo product was successfully created!</span>
+          <Sparkles className="w-5 h-5 text-[#cda434]" />
         </Text>
         <Text className="text-ui-fg-subtle text-small-regular">
           You can now continue setting up your store in the admin.

@@ -11,6 +11,10 @@ import ProductPrice from "../product-price"
 import MobileActions from "./mobile-actions"
 import { useRouter } from "next/navigation"
 import Link from "next/link"
+import { BRAND } from "@lib/constants/brand"
+import SizeGuideModal from "../size-guide-modal"
+import { Check, CheckCircle2 } from "lucide-react"
+import { useCartDrawer } from "@lib/context/cart-drawer-context"
 
 type ProductActionsProps = {
   product: HttpTypes.StoreProduct
@@ -34,6 +38,7 @@ export default function ProductActions({
   const router = useRouter()
   const pathname = usePathname()
   const searchParams = useSearchParams()
+  const { openCart } = useCartDrawer()
 
   const [options, setOptions] = useState<Record<string, string | undefined>>(() => {
     const defaultVariant =
@@ -81,6 +86,7 @@ export default function ProductActions({
 
   const [isSuccess, setIsSuccess] = useState(false)
   const [errorMessage, setErrorMessage] = useState<string | null>(null)
+  const [isSizeGuideOpen, setIsSizeGuideOpen] = useState(false)
 
   const inStock = useMemo(() => {
     if (!selectedVariant) return false
@@ -104,6 +110,7 @@ export default function ProductActions({
         countryCode,
       })
       setIsSuccess(true)
+      openCart()
       setTimeout(() => setIsSuccess(false), 3000)
     } catch (err: any) {
       console.error("Add to cart error:", err)
@@ -113,20 +120,15 @@ export default function ProductActions({
     }
   }
 
-  // Calculate Mock Subtotal
-  // We use calculated_price if available. For true subtotal, we need the numeric price.
-  // We'll let the user see the visual update from standard ProductPrice and mock subtotal with plain text.
-
-  const whatsappNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER
+  // WhatsApp Inquiry URL with guaranteed fallback
   const whatsappInquiryUrl = useMemo(() => {
-    if (!whatsappNumber) return null
-    const cleanNumber = whatsappNumber.replace(/[^0-9]/g, "")
+    const cleanNumber = BRAND.whatsappNumber.replace(/[^0-9]/g, "")
     const variantText = selectedVariant?.title ? ` (Variant: ${selectedVariant.title})` : ""
     const message = encodeURIComponent(
-      `Namaste Sasa by Sakshi! 🙏 I'm interested in ordering/inquiring about: "${product.title}"${variantText}.\nProduct Link: ${typeof window !== "undefined" ? window.location.href : ""}`
+      `Namaste Sakshi! 🙏 I'm interested in ordering/inquiring about: "${product.title}"${variantText}.\nProduct Link: ${typeof window !== "undefined" ? window.location.href : ""}`
     )
     return `https://wa.me/${cleanNumber}?text=${message}`
-  }, [whatsappNumber, product.title, selectedVariant])
+  }, [product.title, selectedVariant])
 
   return (
     <>
@@ -156,6 +158,11 @@ export default function ProductActions({
               updateOption={setOptionValue}
               title={option.title ?? ""}
               disabled={!!disabled || isAdding}
+              onOpenSizeGuide={
+                option.title?.toLowerCase().includes("size")
+                  ? () => setIsSizeGuideOpen(true)
+                  : undefined
+              }
             />
           ))}
         </div>
@@ -190,7 +197,9 @@ export default function ProductActions({
             {isAdding ? (
               <span>Adding to Cart...</span>
             ) : isSuccess ? (
-              <span>✓ Added to Cart</span>
+              <span className="inline-flex items-center gap-1.5">
+                <Check className="w-4 h-4" /> Added to Cart
+              </span>
             ) : !selectedVariant && !options ? (
               "Select variant"
             ) : !inStock || !isValidVariant ? (
@@ -209,7 +218,7 @@ export default function ProductActions({
               href={whatsappInquiryUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full h-12 flex items-center justify-center gap-x-2 border border-[#25D366] bg-emerald-50/60 text-[#128C7E] hover:bg-[#25D366] hover:text-white font-bold tracking-widest text-xs uppercase transition-all duration-200 rounded-none shadow-sm"
+              className="w-full h-12 flex items-center justify-center gap-x-2 border border-[#25D366] bg-emerald-50/60 text-[#128C7E] hover:bg-[#25D366] hover:text-white font-bold tracking-widest text-xs uppercase transition-all duration-200 rounded-none shadow-xs"
             >
               <svg viewBox="0 0 24 24" fill="currentColor" className="w-5 h-5">
                 <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm.01 1.67c2.2 0 4.26.86 5.82 2.42a8.19 8.19 0 0 1 2.41 5.83c0 4.54-3.7 8.24-8.24 8.24-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.19 8.19 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24zm4.78 11.66c-.2-.1-.7-1.19-.77-1.3-.07-.11-.12-.17-.18-.08-.06.09-.23.29-.28.35-.05.06-.11.07-.31-.03-.2-.1-.85-.31-1.61-.99-.6-.53-1-1.19-1.12-1.39-.11-.2-.01-.31.09-.41.09-.09.2-.23.3-.35.1-.11.13-.19.2-.31.07-.12.03-.23-.02-.33-.05-.1-.45-1.08-.62-1.48-.16-.39-.33-.34-.45-.34h-.39c-.13 0-.35.05-.53.25-.18.2-.7.68-.7 1.67 0 .98.72 1.93.82 2.06.1.13 1.41 2.15 3.42 3.01.48.21.85.33 1.14.42.48.15.92.13 1.27.08.39-.06 1.19-.49 1.36-.96.17-.47.17-.88.12-.96-.05-.08-.18-.13-.38-.23z" />
@@ -221,8 +230,11 @@ export default function ProductActions({
 
         {/* Delivery & Assurance Info */}
         <div className="flex flex-col gap-y-1 text-xs mt-2 border-t border-gray-100 pt-4">
-          <p className="flex items-center gap-x-1 font-medium text-gray-800"><span className="text-green-600">✓</span> Cash on Delivery Available across Nepal</p>
-          <p className="text-gray-500 pl-4">Delivery in 24-48 hours inside Kathmandu Valley</p>
+          <p className="flex items-center gap-x-1.5 font-medium text-gray-800">
+            <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+            <span>Cash on Delivery Available across Nepal</span>
+          </p>
+          <p className="text-gray-500 pl-5">Delivery in 24-48 hours inside Kathmandu Valley</p>
         </div>
 
         <MobileActions
@@ -237,6 +249,11 @@ export default function ProductActions({
           optionsDisabled={!!disabled || isAdding}
         />
       </div>
+
+      <SizeGuideModal
+        isOpen={isSizeGuideOpen}
+        onClose={() => setIsSizeGuideOpen(false)}
+      />
     </>
   )
 }

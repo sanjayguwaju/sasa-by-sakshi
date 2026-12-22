@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from "react"
 import { useSearchParams, useRouter, useParams } from "next/navigation"
 import { verifyEsewaPayment, verifyKhaltiPayment } from "@lib/data/nepal-payment"
+import { X } from "lucide-react"
 
 export default function PaymentCallbackPage() {
   const searchParams = useSearchParams()
@@ -65,8 +66,8 @@ export default function PaymentCallbackPage() {
           </div>
         ) : (
           <div className="flex flex-col items-center gap-4">
-            <div className="w-12 h-12 rounded-full bg-red-50 text-red-500 flex items-center justify-center text-xl font-bold">
-              ✕
+            <div className="w-12 h-12 rounded-full bg-red-50 text-red-500 flex items-center justify-center">
+              <X className="w-6 h-6 stroke-[2.5]" />
             </div>
             <h2 className="text-xl font-serif font-bold text-gray-900">
               Payment Verification Failed

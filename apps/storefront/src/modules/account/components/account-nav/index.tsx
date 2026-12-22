@@ -26,141 +26,152 @@ const AccountNav = ({
 
   return (
     <div>
+      {/* Mobile Navigation */}
       <div className="small:hidden" data-testid="mobile-account-nav">
         {route !== `/${countryCode}/account` ? (
           <LocalizedClientLink
             href="/account"
-            className="flex items-center gap-x-2 text-small-regular py-2"
+            className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-gray-700 py-3 mb-4 px-4 bg-[#faf9f7] rounded-xl border border-gray-200/80"
             data-testid="account-main-link"
           >
-            <>
-              <ChevronDown className="transform rotate-90" />
-              <span>Account</span>
-            </>
+            <ChevronDown className="transform rotate-90 w-4 h-4" />
+            <span>Back to Account Overview</span>
           </LocalizedClientLink>
         ) : (
-          <>
-            <div className="text-xl-semi mb-4 px-8">
-              Hello {customer?.first_name}
+          <div className="bg-[#faf9f7] border border-gray-200/80 rounded-2xl p-6 mb-6">
+            <div className="text-lg font-bold text-gray-900 mb-1" style={{ fontFamily: "'Georgia', 'Times New Roman', serif" }}>
+              Namaste, {customer?.first_name}
             </div>
-            <div className="text-base-regular">
-              <ul>
-                <li>
-                  <LocalizedClientLink
-                    href="/account/profile"
-                    className="flex items-center justify-between py-4 border-b border-gray-200 px-8"
-                    data-testid="profile-link"
-                  >
-                    <>
-                      <div className="flex items-center gap-x-2">
-                        <User size={20} />
-                        <span>Profile</span>
-                      </div>
-                      <ChevronDown className="transform -rotate-90" />
-                    </>
-                  </LocalizedClientLink>
-                </li>
-                <li>
-                  <LocalizedClientLink
-                    href="/account/addresses"
-                    className="flex items-center justify-between py-4 border-b border-gray-200 px-8"
-                    data-testid="addresses-link"
-                  >
-                    <>
-                      <div className="flex items-center gap-x-2">
-                        <MapPin size={20} />
-                        <span>Addresses</span>
-                      </div>
-                      <ChevronDown className="transform -rotate-90" />
-                    </>
-                  </LocalizedClientLink>
-                </li>
-                <li>
-                  <LocalizedClientLink
-                    href="/account/orders"
-                    className="flex items-center justify-between py-4 border-b border-gray-200 px-8"
-                    data-testid="orders-link"
-                  >
-                    <div className="flex items-center gap-x-2">
-                      <Package size={20} />
-                      <span>Orders</span>
-                    </div>
-                    <ChevronDown className="transform -rotate-90" />
-                  </LocalizedClientLink>
-                </li>
-                <li>
-                  <button
-                    type="button"
-                    className="flex items-center justify-between py-4 border-b border-gray-200 px-8 w-full"
-                    onClick={handleLogout}
-                    data-testid="logout-button"
-                  >
-                    <div className="flex items-center gap-x-2">
-                      <ArrowRightOnRectangle />
-                      <span>Log out</span>
-                    </div>
-                    <ChevronDown className="transform -rotate-90" />
-                  </button>
-                </li>
-              </ul>
+            <p className="text-xs text-gray-500 font-light mb-4">
+              Manage your personal preferences, orders, and delivery addresses.
+            </p>
+            <div className="divide-y divide-gray-200/60 text-xs">
+              <LocalizedClientLink
+                href="/account/profile"
+                className="flex items-center justify-between py-3.5 hover:text-[#cda434] transition-colors"
+                data-testid="profile-link"
+              >
+                <div className="flex items-center gap-2.5">
+                  <User size={18} />
+                  <span className="font-medium">Profile & Security</span>
+                </div>
+                <ChevronDown className="transform -rotate-90 w-4 h-4 text-gray-400" />
+              </LocalizedClientLink>
+
+              <LocalizedClientLink
+                href="/account/addresses"
+                className="flex items-center justify-between py-3.5 hover:text-[#cda434] transition-colors"
+                data-testid="addresses-link"
+              >
+                <div className="flex items-center gap-2.5">
+                  <MapPin size={18} />
+                  <span className="font-medium">Delivery Addresses</span>
+                </div>
+                <ChevronDown className="transform -rotate-90 w-4 h-4 text-gray-400" />
+              </LocalizedClientLink>
+
+              <LocalizedClientLink
+                href="/account/orders"
+                className="flex items-center justify-between py-3.5 hover:text-[#cda434] transition-colors"
+                data-testid="orders-link"
+              >
+                <div className="flex items-center gap-2.5">
+                  <Package size={18} />
+                  <span className="font-medium">Orders & Tracking</span>
+                </div>
+                <ChevronDown className="transform -rotate-90 w-4 h-4 text-gray-400" />
+              </LocalizedClientLink>
+
+              <button
+                type="button"
+                className="flex items-center justify-between py-3.5 w-full text-left text-rose-700 hover:text-rose-900 transition-colors"
+                onClick={handleLogout}
+                data-testid="logout-button"
+              >
+                <div className="flex items-center gap-2.5">
+                  <ArrowRightOnRectangle className="w-4 h-4" />
+                  <span className="font-medium">Log Out</span>
+                </div>
+              </button>
             </div>
-          </>
+          </div>
         )}
       </div>
+
+      {/* Desktop Sidebar Navigation */}
       <div className="hidden small:block" data-testid="account-nav">
-        <div>
-          <div className="pb-4">
-            <h3 className="text-base-semi">Account</h3>
+        <div className="bg-[#faf9f7] border border-gray-200/80 rounded-2xl p-5 shadow-2xs">
+          <div className="pb-3 mb-2 border-b border-gray-200/60 flex items-center gap-2">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#cda434]" />
+            <h3
+              className="text-xs font-bold uppercase tracking-[0.2em] text-gray-900"
+              style={{ fontFamily: "'Georgia', 'Times New Roman', serif" }}
+            >
+              Account Portal
+            </h3>
           </div>
-          <div className="text-base-regular">
-            <ul className="flex mb-0 justify-start items-start flex-col gap-y-4">
-              <li>
-                <AccountNavLink
-                  href="/account"
-                  route={route!}
-                  data-testid="overview-link"
-                >
+
+          <ul className="flex flex-col gap-y-1 text-xs">
+            <li>
+              <AccountNavLink
+                href="/account"
+                route={route!}
+                data-testid="overview-link"
+              >
+                <span className="flex items-center gap-2">
+                  <span className="w-1.5 h-1.5 rounded-full bg-current opacity-60" />
                   Overview
-                </AccountNavLink>
-              </li>
-              <li>
-                <AccountNavLink
-                  href="/account/profile"
-                  route={route!}
-                  data-testid="profile-link"
-                >
-                  Profile
-                </AccountNavLink>
-              </li>
-              <li>
-                <AccountNavLink
-                  href="/account/addresses"
-                  route={route!}
-                  data-testid="addresses-link"
-                >
+                </span>
+              </AccountNavLink>
+            </li>
+            <li>
+              <AccountNavLink
+                href="/account/profile"
+                route={route!}
+                data-testid="profile-link"
+              >
+                <span className="flex items-center gap-2">
+                  <User size={16} />
+                  Profile Details
+                </span>
+              </AccountNavLink>
+            </li>
+            <li>
+              <AccountNavLink
+                href="/account/addresses"
+                route={route!}
+                data-testid="addresses-link"
+              >
+                <span className="flex items-center gap-2">
+                  <MapPin size={16} />
                   Addresses
-                </AccountNavLink>
-              </li>
-              <li>
-                <AccountNavLink
-                  href="/account/orders"
-                  route={route!}
-                  data-testid="orders-link"
-                >
-                  Orders
-                </AccountNavLink>
-              </li>
-              <li className="text-grey-700">
-                <button
-                  type="button"
-                  onClick={handleLogout}
-                  data-testid="logout-button"
-                >
-                  Log out
-                </button>
-              </li>
-            </ul>
-          </div>
+                </span>
+              </AccountNavLink>
+            </li>
+            <li>
+              <AccountNavLink
+                href="/account/orders"
+                route={route!}
+                data-testid="orders-link"
+              >
+                <span className="flex items-center gap-2">
+                  <Package size={16} />
+                  Order History
+                </span>
+              </AccountNavLink>
+            </li>
+            <li className="pt-3 mt-2 border-t border-gray-200/60">
+              <button
+                type="button"
+                onClick={handleLogout}
+                data-testid="logout-button"
+                className="w-full text-left px-3 py-2 rounded-lg text-xs font-medium text-gray-600 hover:text-rose-700 hover:bg-rose-50 transition-colors flex items-center gap-2"
+              >
+                <ArrowRightOnRectangle className="w-4 h-4" />
+                <span>Log Out</span>
+              </button>
+            </li>
+          </ul>
         </div>
       </div>
     </div>
@@ -186,9 +197,12 @@ const AccountNavLink = ({
   return (
     <LocalizedClientLink
       href={href}
-      className={clx("text-ui-fg-subtle hover:text-ui-fg-base", {
-        "text-ui-fg-base font-semibold": active,
-      })}
+      className={clx(
+        "block px-3 py-2.5 rounded-lg text-xs font-medium transition-all",
+        active
+          ? "bg-white text-black font-semibold shadow-2xs border-l-2 border-[#cda434]"
+          : "text-gray-600 hover:text-black hover:bg-white/60"
+      )}
       data-testid={dataTestId}
     >
       {children}

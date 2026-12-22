@@ -1,18 +1,18 @@
 "use client"
 
 import React from "react"
+import { BRAND } from "@lib/constants/brand"
 
 export default function WhatsAppWidget() {
-  const whatsappNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER
+  const whatsappNumber = BRAND.whatsappNumber
 
   if (!whatsappNumber) {
     return null
   }
 
-  // Clean phone number (strip spaces, dashes, +)
   const cleanNumber = whatsappNumber.replace(/[^0-9]/g, "")
   const defaultMessage = encodeURIComponent(
-    "Namaste! 🙏 I'm visiting the Sasa by Sakshi store and have an inquiry about your Kurtha collection."
+    "Namaste! 🙏 I'm visiting the Sasa by Sakshi boutique and have an inquiry about your Kurtha collection."
   )
   const whatsappUrl = `https://wa.me/${cleanNumber}?text=${defaultMessage}`
 

@@ -42,10 +42,11 @@ const NativeSelect = forwardRef<HTMLSelectElement, NativeSelectProps>(
           onFocus={() => innerRef.current?.focus()}
           onBlur={() => innerRef.current?.blur()}
           className={clx(
-            "relative flex items-center text-base-regular border border-ui-border-base bg-ui-bg-subtle rounded-md hover:bg-ui-bg-field-hover",
+            "relative flex items-center text-sm border border-neutral-300 bg-white rounded-xl hover:border-neutral-400 focus-within:border-neutral-900 focus-within:ring-1 focus-within:ring-neutral-900 h-12 transition-all shadow-2xs",
             className,
             {
-              "text-ui-fg-muted": isPlaceholder,
+              "text-neutral-400": isPlaceholder,
+              "text-neutral-900": !isPlaceholder,
             }
           )}
         >
@@ -53,14 +54,14 @@ const NativeSelect = forwardRef<HTMLSelectElement, NativeSelectProps>(
             ref={innerRef}
             defaultValue={defaultValue}
             {...props}
-            className="appearance-none flex-1 bg-transparent border-none px-4 py-2.5 transition-colors duration-150 outline-none "
+            className="appearance-none flex-1 bg-transparent border-none px-3.5 h-full text-sm font-medium text-neutral-900 transition-colors duration-150 outline-none cursor-pointer"
           >
             <option disabled value="">
               {placeholder}
             </option>
             {children}
           </select>
-          <span className="absolute right-4 inset-y-0 flex items-center pointer-events-none ">
+          <span className="absolute right-3.5 inset-y-0 flex items-center pointer-events-none text-neutral-400">
             <ChevronUpDown />
           </span>
         </div>

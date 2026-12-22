@@ -4,6 +4,7 @@ import { OptionValueIds } from "@lib/util/product-option-filters"
 import ProductPreview from "@modules/products/components/product-preview"
 import { Pagination } from "@modules/store/components/pagination"
 import { SortOptions } from "@modules/store/components/refinement-list/sort-products"
+import { Sparkles } from "lucide-react"
 
 const PRODUCT_LIMIT = 12
 
@@ -72,8 +73,10 @@ export default async function PaginatedProducts({
 
   if (products.length === 0) {
     return (
-      <div className="py-20 text-center flex flex-col items-center justify-center bg-[#faf9f6] rounded-sm border border-gray-100 p-8">
-        <span className="text-3xl mb-3">✨</span>
+      <div className="py-20 text-center flex flex-col items-center justify-center bg-[#faf9f6] rounded-xl border border-neutral-200/80 p-8">
+        <div className="w-12 h-12 rounded-full bg-amber-50 border border-amber-200/60 flex items-center justify-center mb-4">
+          <Sparkles className="w-6 h-6 text-[#cda434]" />
+        </div>
         <h3 
           className="text-xl font-bold tracking-tight text-black mb-2"
           style={{ fontFamily: "'Georgia', 'Times New Roman', serif" }}

@@ -6,6 +6,8 @@ import Payment from "@modules/checkout/components/payment"
 import Review from "@modules/checkout/components/review"
 import Shipping from "@modules/checkout/components/shipping"
 
+import CheckoutStepper from "@modules/checkout/components/checkout-stepper"
+
 export default async function CheckoutForm({
   cart,
   customer,
@@ -25,14 +27,20 @@ export default async function CheckoutForm({
   }
 
   return (
-    <div className="w-full grid grid-cols-1 gap-y-8">
-      <Addresses cart={cart} customer={customer} />
+    <div className="w-full flex flex-col">
+      {/* Visual Stepper */}
+      <CheckoutStepper cart={cart} />
 
-      <Shipping cart={cart} availableShippingMethods={shippingMethods} />
+      {/* Checkout Form Cards */}
+      <div className="flex flex-col gap-y-6">
+        <Addresses cart={cart} customer={customer} />
 
-      <Payment cart={cart} availablePaymentMethods={paymentMethods} />
+        <Shipping cart={cart} availableShippingMethods={shippingMethods} />
 
-      <Review cart={cart} />
+        <Payment cart={cart} availablePaymentMethods={paymentMethods} />
+
+        <Review cart={cart} />
+      </div>
     </div>
   )
 }

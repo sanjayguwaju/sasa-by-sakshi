@@ -8,6 +8,7 @@ type OptionSelectProps = {
   updateOption: (title: string, value: string) => void
   title: string
   disabled: boolean
+  onOpenSizeGuide?: () => void
   "data-testid"?: string
 }
 
@@ -33,15 +34,30 @@ const OptionSelect: React.FC<OptionSelectProps> = ({
   title,
   "data-testid": dataTestId,
   disabled,
+  onOpenSizeGuide,
 }) => {
   const filteredOptions = (option.values ?? []).map((v) => v.value)
   const isColor = title.toLowerCase() === "color" || title.toLowerCase() === "colour"
 
   return (
     <div className="flex flex-col gap-y-3">
-      <div className="flex items-center gap-1">
-        <span className="text-sm font-medium">{title}:</span>
-        {current && <span className="text-sm text-gray-700">{current}</span>}
+      <div className="flex items-center justify-between">
+        <div className="flex items-center gap-1">
+          <span className="text-sm font-medium">{title}:</span>
+          {current && <span className="text-sm text-gray-700">{current}</span>}
+        </div>
+        {onOpenSizeGuide && (
+          <button
+            type="button"
+            onClick={onOpenSizeGuide}
+            className="text-xs text-neutral-700 hover:text-[#cda434] transition-colors underline underline-offset-2 flex items-center gap-1 font-medium"
+          >
+            <svg className="w-3.5 h-3.5 text-[#cda434]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16m-7 6h7" />
+            </svg>
+            Size Guide
+          </button>
+        )}
       </div>
       <div
         className="flex flex-wrap gap-2"

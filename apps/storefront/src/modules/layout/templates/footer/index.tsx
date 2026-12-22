@@ -1,14 +1,13 @@
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
+import FooterNewsletter from "@modules/layout/components/footer-newsletter"
+import { BRAND } from "@lib/constants/brand"
+import { Sparkles, Banknote, Gem, RefreshCw } from "lucide-react"
 
 export default async function Footer() {
-  const instagramUrl = process.env.NEXT_PUBLIC_INSTAGRAM_URL || "https://instagram.com/sasabysakshi"
-  const tiktokUrl = process.env.NEXT_PUBLIC_TIKTOK_URL || "https://tiktok.com/@sasabysakshi"
-  const facebookUrl = process.env.NEXT_PUBLIC_FACEBOOK_URL || "https://facebook.com/sasabysakshi"
-  const whatsappNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "9779800000000"
-
-  const whatsappUrl = whatsappNumber
-    ? `https://wa.me/${whatsappNumber.replace(/[^0-9]/g, "")}`
-    : null
+  const instagramUrl = BRAND.instagramUrl
+  const tiktokUrl = BRAND.tiktokUrl
+  const facebookUrl = BRAND.facebookUrl
+  const whatsappUrl = BRAND.whatsappUrl
 
   return (
     <footer className="w-full bg-[#111111] text-white pt-16 pb-10 border-t border-[#222]">
@@ -16,22 +15,22 @@ export default async function Footer() {
         {/* Top Feature / Trust Strip */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-6 pb-12 mb-12 border-b border-white/10 text-center">
           <div className="flex flex-col items-center">
-            <span className="text-xl mb-2">🇳🇵</span>
+            <Sparkles className="w-5 h-5 text-[#cda434] mb-2.5" />
             <span className="text-xs font-semibold uppercase tracking-[0.15em] text-white">Handcrafted in Nepal</span>
             <span className="text-[11px] text-gray-400 font-light mt-0.5">Artisanal detailing & fine finish</span>
           </div>
           <div className="flex flex-col items-center">
-            <span className="text-xl mb-2">💵</span>
+            <Banknote className="w-5 h-5 text-[#cda434] mb-2.5" />
             <span className="text-xs font-semibold uppercase tracking-[0.15em] text-white">Cash on Delivery</span>
             <span className="text-[11px] text-gray-400 font-light mt-0.5">Pay at your doorstep across Nepal</span>
           </div>
           <div className="flex flex-col items-center">
-            <span className="text-xl mb-2">✨</span>
+            <Gem className="w-5 h-5 text-[#cda434] mb-2.5" />
             <span className="text-xs font-semibold uppercase tracking-[0.15em] text-white">Pure Fabrics</span>
             <span className="text-[11px] text-gray-400 font-light mt-0.5">Silks, cottons & chanderi blends</span>
           </div>
           <div className="flex flex-col items-center">
-            <span className="text-xl mb-2">🔄</span>
+            <RefreshCw className="w-5 h-5 text-[#cda434] mb-2.5" />
             <span className="text-xs font-semibold uppercase tracking-[0.15em] text-white">Easy Exchange</span>
             <span className="text-[11px] text-gray-400 font-light mt-0.5">Hassle-free size replacement</span>
           </div>
@@ -58,25 +57,7 @@ export default async function Footer() {
             </p>
 
             {/* Newsletter Input */}
-            <div className="mb-6">
-              <span className="text-[10px] font-bold tracking-[0.15em] uppercase text-gray-300 block mb-2">
-                Join the VIP Circle
-              </span>
-              <form className="flex items-center gap-2 max-w-sm">
-                <input
-                  type="email"
-                  placeholder="Enter your email"
-                  className="flex-1 py-2.5 px-3 text-xs bg-white/5 border border-white/15 text-white placeholder-gray-500 rounded-sm outline-none focus:border-[#cda434] transition-colors"
-                  required
-                />
-                <button
-                  type="submit"
-                  className="px-4 py-2.5 bg-white text-black hover:bg-[#cda434] hover:text-white transition-colors text-[10px] font-bold uppercase tracking-[0.15em] rounded-sm"
-                >
-                  Join
-                </button>
-              </form>
-            </div>
+            <FooterNewsletter />
 
             {/* Social Media Links */}
             <div className="flex items-center gap-3">
@@ -224,18 +205,18 @@ export default async function Footer() {
               </h3>
               <ul className="flex flex-col gap-y-3">
                 <li className="text-xs text-gray-400 leading-relaxed">
-                  Kathmandu, Nepal
+                  {BRAND.location}
                 </li>
-                {whatsappNumber && (
+                {whatsappUrl && (
                   <li>
-                    <a href={whatsappUrl!} target="_blank" rel="noopener noreferrer" className="text-xs text-gray-400 hover:text-[#25D366] transition-colors flex items-center gap-1.5">
-                      <span>WhatsApp Support</span>
+                    <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="text-xs text-gray-400 hover:text-[#25D366] transition-colors flex items-center gap-1.5">
+                      <span>WhatsApp Concierge</span>
                     </a>
                   </li>
                 )}
                 <li>
-                  <a href="mailto:info@sasabysakshi.com" className="text-xs text-gray-400 hover:text-white transition-colors">
-                    info@sasabysakshi.com
+                  <a href={`mailto:${BRAND.email}`} className="text-xs text-gray-400 hover:text-white transition-colors">
+                    {BRAND.email}
                   </a>
                 </li>
               </ul>

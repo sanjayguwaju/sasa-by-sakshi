@@ -13,42 +13,56 @@ type ItemProps = {
 
 const Item = ({ item, currencyCode }: ItemProps) => {
   return (
-    <Table.Row className="w-full" data-testid="product-row">
-      <Table.Cell className="!pl-0 p-4 w-24">
-        <div className="flex w-16">
+    <Table.Row
+      className="w-full border-b border-gray-100 hover:bg-[#faf9f7]/40 transition-colors"
+      data-testid="product-row"
+    >
+      <Table.Cell className="!pl-0 py-4 w-20 sm:w-24">
+        <div className="w-16 h-20 sm:w-20 sm:h-24 rounded-lg overflow-hidden border border-gray-200/80 bg-gray-50 flex items-center justify-center shadow-2xs">
           <Thumbnail thumbnail={item.thumbnail} size="square" />
         </div>
       </Table.Cell>
 
-      <Table.Cell className="text-left">
+      <Table.Cell className="text-left py-4 pr-4">
         <Text
-          className="txt-medium-plus text-ui-fg-base"
+          className="text-sm sm:text-base font-semibold text-gray-900 leading-snug"
           data-testid="product-name"
         >
           {item.product_title}
         </Text>
-        <LineItemOptions variant={item.variant} data-testid="product-variant" />
+        <div className="mt-1">
+          <LineItemOptions
+            variant={item.variant}
+            data-testid="product-variant"
+          />
+        </div>
       </Table.Cell>
 
-      <Table.Cell className="!pr-0">
-        <span className="!pr-0 flex flex-col items-end h-full justify-center">
-          <span className="flex gap-x-1 ">
-            <Text className="text-ui-fg-muted">
-              <span data-testid="product-quantity">{item.quantity}</span>x{" "}
-            </Text>
+      <Table.Cell className="!pr-0 py-4 text-right">
+        <div className="flex flex-col items-end justify-center">
+          <div className="flex items-center gap-x-1.5 text-xs text-gray-500 mb-0.5">
+            <span
+              className="inline-flex items-center justify-center px-2 py-0.5 rounded-full bg-gray-100 text-gray-700 font-medium text-[11px]"
+              data-testid="product-quantity"
+            >
+              Qty: {item.quantity}
+            </span>
+            <span className="text-gray-400">×</span>
             <LineItemUnitPrice
               item={item}
               style="tight"
               currencyCode={currencyCode}
             />
-          </span>
+          </div>
 
-          <LineItemPrice
-            item={item}
-            style="tight"
-            currencyCode={currencyCode}
-          />
-        </span>
+          <div className="text-sm sm:text-base font-semibold text-gray-900">
+            <LineItemPrice
+              item={item}
+              style="tight"
+              currencyCode={currencyCode}
+            />
+          </div>
+        </div>
       </Table.Cell>
     </Table.Row>
   )

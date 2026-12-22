@@ -7,6 +7,7 @@ import { Button } from "@modules/common/components/ui"
 import { useElements, useStripe } from "@stripe/react-stripe-js"
 import React, { useState } from "react"
 import ErrorMessage from "../error-message"
+import { Phone, Banknote } from "lucide-react"
 
 type PaymentButtonProps = {
   cart: HttpTypes.StoreCart
@@ -149,21 +150,22 @@ const StripePaymentButton = ({
   }
 
   return (
-    <>
+    <div className="space-y-3">
       <Button
         disabled={disabled || notReady}
         onClick={handlePayment}
         size="large"
         isLoading={submitting}
+        className="w-full sm:w-auto min-w-[260px] bg-neutral-950 hover:bg-[#cda434] text-white hover:text-neutral-950 transition-all font-semibold text-xs uppercase tracking-widest py-4 px-8 rounded-xl shadow-sm"
         data-testid={dataTestId}
       >
-        Place order
+        Complete Order (Pay with Card)
       </Button>
       <ErrorMessage
         error={errorMessage}
         data-testid="stripe-payment-error-message"
       />
-    </>
+    </div>
   )
 }
 
@@ -199,20 +201,20 @@ const ManualTestPaymentButton = ({
   }
 
   return (
-    <>
+    <div className="space-y-3">
       {isOutsideValley ? (
-        <div className="mb-3 rounded-lg border border-amber-200 bg-amber-50/80 p-3 text-xs text-amber-950">
+        <div className="rounded-xl border border-amber-200 bg-amber-50/80 p-4 text-xs text-amber-950">
           <p className="font-semibold flex items-center gap-1.5 mb-1">
-            <span>📞</span> Outside Valley Verification
+            <Phone className="w-3.5 h-3.5 text-amber-700" /> Outside Valley Phone Verification
           </p>
           <p className="text-neutral-600 leading-relaxed">
-            Our team will contact you via call or WhatsApp to confirm your sizing and address before handing the package to our courier partner.
+            Our team will contact you via phone call or WhatsApp to confirm your sizing and address before handing the package to our courier partner.
           </p>
         </div>
       ) : (
-        <div className="mb-3 rounded-lg border border-neutral-200 bg-neutral-50/80 p-3 text-xs text-neutral-600 flex items-center gap-2">
-          <span>💵</span>
-          <span>Cash on Delivery: Pay when your order arrives at your doorstep.</span>
+        <div className="rounded-xl border border-neutral-200 bg-neutral-50/80 p-4 text-xs text-neutral-600 flex items-center gap-2.5">
+          <Banknote className="w-4 h-4 text-emerald-600 shrink-0" />
+          <span>Cash on Delivery: Pay when your order arrives at your doorstep across Nepal.</span>
         </div>
       )}
       <Button
@@ -220,15 +222,16 @@ const ManualTestPaymentButton = ({
         isLoading={submitting}
         onClick={handlePayment}
         size="large"
+        className="w-full sm:w-auto min-w-[260px] bg-neutral-950 hover:bg-[#cda434] text-white hover:text-neutral-950 transition-all font-semibold text-xs uppercase tracking-widest py-4 px-8 rounded-xl shadow-sm"
         data-testid={dataTestId || "submit-order-button"}
       >
-        Place order (Cash on Delivery)
+        Place Order (Cash on Delivery)
       </Button>
       <ErrorMessage
         error={errorMessage}
         data-testid="manual-payment-error-message"
       />
-    </>
+    </div>
   )
 }
 
@@ -306,22 +309,22 @@ const EsewaPaymentButton = ({
   }
 
   return (
-    <>
+    <div className="space-y-3">
       <Button
         disabled={notReady}
         isLoading={submitting}
         onClick={handleEsewaPayment}
         size="large"
-        className="bg-[#60BB46] hover:bg-[#529f3c] text-white"
+        className="w-full sm:w-auto min-w-[260px] bg-[#60BB46] hover:bg-[#529f3c] text-white transition-all font-semibold text-xs uppercase tracking-widest py-4 px-8 rounded-xl shadow-sm"
         data-testid={dataTestId}
       >
-        Pay with eSewa
+        Pay via eSewa Wallet
       </Button>
       <ErrorMessage
         error={errorMessage}
         data-testid="esewa-payment-error-message"
       />
-    </>
+    </div>
   )
 }
 
@@ -368,22 +371,22 @@ const KhaltiPaymentButton = ({
   }
 
   return (
-    <>
+    <div className="space-y-3">
       <Button
         disabled={notReady}
         isLoading={submitting}
         onClick={handleKhaltiPayment}
         size="large"
-        className="bg-[#5C2D91] hover:bg-[#4b2476] text-white"
+        className="w-full sm:w-auto min-w-[260px] bg-[#5C2D91] hover:bg-[#4b2476] text-white transition-all font-semibold text-xs uppercase tracking-widest py-4 px-8 rounded-xl shadow-sm"
         data-testid={dataTestId}
       >
-        Pay with Khalti / Mobile Banking
+        Pay via Khalti / Mobile Banking
       </Button>
       <ErrorMessage
         error={errorMessage}
         data-testid="khalti-payment-error-message"
       />
-    </>
+    </div>
   )
 }
 

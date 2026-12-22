@@ -1,6 +1,8 @@
 "use client"
 
 import React, { useEffect, useState } from "react"
+import { BRAND } from "@lib/constants/brand"
+import { Check, MessageCircle, Copy, X } from "lucide-react"
 
 export default function DiscountPopup() {
   const [isOpen, setIsOpen] = useState(false)
@@ -47,11 +49,7 @@ export default function DiscountPopup() {
 
   if (!isOpen) return null
 
-  const whatsappNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "9779800000000"
-  const cleanNumber = whatsappNumber.replace(/[^0-9]/g, "")
-  const whatsappUrl = `https://wa.me/${cleanNumber}?text=${encodeURIComponent(
-    "Namaste Sakshi! 🙏 I'm visiting the website and would like styling assistance with Kurtha sets."
-  )}`
+  const whatsappUrl = BRAND.getWhatsappInquiryUrl()
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fadeIn">
@@ -67,9 +65,7 @@ export default function DiscountPopup() {
           className="absolute top-4 right-4 text-gray-400 hover:text-black transition-colors p-1 rounded-full hover:bg-gray-100"
           aria-label="Close dialog"
         >
-          <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-            <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
-          </svg>
+          <X className="w-5 h-5" />
         </button>
 
         {/* Boutique Accent Header */}
@@ -98,17 +94,18 @@ export default function DiscountPopup() {
             </span>
             <button
               onClick={handleCopy}
-              className="bg-black hover:bg-neutral-800 text-white text-xs font-semibold px-3 py-1.5 rounded transition-all shadow-sm flex items-center gap-1 cursor-pointer"
+              className="bg-black hover:bg-neutral-800 text-white text-xs font-semibold px-3 py-1.5 rounded transition-all shadow-sm flex items-center gap-1.5 cursor-pointer"
             >
               {copied ? (
                 <>
-                  <svg className="w-3.5 h-3.5 text-green-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}>
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-                  </svg>
+                  <Check className="w-3.5 h-3.5 text-emerald-400" />
                   <span>Copied!</span>
                 </>
               ) : (
-                <span>Copy Code</span>
+                <>
+                  <Copy className="w-3.5 h-3.5 text-neutral-300" />
+                  <span>Copy Code</span>
+                </>
               )}
             </button>
           </div>
@@ -117,13 +114,13 @@ export default function DiscountPopup() {
         {/* Perks Checklist */}
         <div className="mt-4 flex items-center justify-center gap-4 text-[10px] text-gray-500 font-medium">
           <span className="flex items-center gap-1">
-            <span className="text-emerald-600 font-bold">✓</span> COD in Nepal
+            <Check className="w-3 h-3 text-emerald-600" /> COD in Nepal
           </span>
           <span className="flex items-center gap-1">
-            <span className="text-emerald-600 font-bold">✓</span> Free Valley Delivery &gt; 3k
+            <Check className="w-3 h-3 text-emerald-600" /> Free Valley Delivery &gt; 3k
           </span>
           <span className="flex items-center gap-1">
-            <span className="text-emerald-600 font-bold">✓</span> Custom Sizing
+            <Check className="w-3 h-3 text-emerald-600" /> Custom Sizing
           </span>
         </div>
 
@@ -142,9 +139,10 @@ export default function DiscountPopup() {
             target="_blank"
             rel="noopener noreferrer"
             onClick={handleClose}
-            className="text-[11px] text-[#25D366] hover:underline flex items-center justify-center gap-1 font-medium mt-1"
+            className="text-[11px] text-[#25D366] hover:underline flex items-center justify-center gap-1.5 font-medium mt-1"
           >
-            <span>💬 Need sizing help? Chat with Sakshi on WhatsApp</span>
+            <MessageCircle className="w-3.5 h-3.5" />
+            <span>Need sizing help? Chat with Sakshi on WhatsApp</span>
           </a>
         </div>
       </div>

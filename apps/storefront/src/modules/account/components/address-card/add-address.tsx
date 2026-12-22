@@ -47,12 +47,21 @@ const AddAddress = ({
   return (
     <>
       <button
-        className="border border-ui-border-base rounded-rounded p-5 min-h-[220px] h-full w-full flex flex-col justify-between"
+        className="border-2 border-dashed border-neutral-200 hover:border-[#cda434] bg-[#faf9f7]/60 hover:bg-[#faf9f7] rounded-xl p-6 min-h-[210px] h-full w-full flex flex-col justify-between transition-all duration-200 group text-left shadow-2xs"
         onClick={open}
         data-testid="add-address-button"
       >
-        <span className="text-base-semi">New address</span>
-        <Plus />
+        <div className="flex items-center justify-between w-full">
+          <span className="text-xs font-bold uppercase tracking-wider text-neutral-800 group-hover:text-black">
+            Add New Address
+          </span>
+          <div className="w-8 h-8 rounded-full bg-white border border-neutral-200 group-hover:border-[#cda434] flex items-center justify-center text-neutral-600 group-hover:text-[#cda434] transition-colors shadow-2xs">
+            <Plus />
+          </div>
+        </div>
+        <p className="text-xs text-neutral-500 font-light leading-relaxed">
+          Save a new residence or studio location for seamless checkout and dispatch.
+        </p>
       </button>
 
       <Modal isOpen={state} close={close} data-testid="add-address-modal">

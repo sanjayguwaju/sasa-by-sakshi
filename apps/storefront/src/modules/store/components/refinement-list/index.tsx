@@ -3,6 +3,7 @@
 import { usePathname, useRouter, useSearchParams } from "next/navigation"
 import { useCallback, useMemo, useState } from "react"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
+import { Sparkles } from "lucide-react"
 
 import {
   OPTION_VALUE_QUERY_KEY,
@@ -208,9 +209,9 @@ const RefinementList = ({
       </FilterSection>
 
       {/* Delivery Help Card */}
-      <div className="mt-8 p-4 bg-[#faf9f6] border border-gray-100 rounded-sm">
-        <span className="text-[10px] font-bold uppercase tracking-wider text-black block mb-1">
-          🇳🇵 Nationwide Delivery
+      <div className="mt-8 p-4 bg-[#faf9f6] border border-amber-200/60 rounded-xl">
+        <span className="text-[10px] font-bold uppercase tracking-wider text-neutral-900 flex items-center gap-1.5 mb-1.5">
+          <Sparkles className="w-3.5 h-3.5 text-[#cda434]" /> Nationwide Delivery
         </span>
         <p className="text-[11px] text-gray-600 leading-relaxed font-light">
           Enjoy Cash on Delivery and prompt dispatch inside Kathmandu Valley and major hubs across Nepal.

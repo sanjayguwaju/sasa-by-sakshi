@@ -1,5 +1,6 @@
 import { Metadata } from "next"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
+import { Scissors, Leaf, Sparkles } from "lucide-react"
 
 export const metadata: Metadata = {
   title: "Our Story | Sasa by Sakshi",
@@ -19,58 +20,59 @@ export default function AboutPage() {
           />
         </div>
         <div className="relative z-10 max-w-3xl mx-auto">
-          <div className="inline-flex items-center gap-1.5 mb-3">
+          <div className="inline-flex items-center gap-2 mb-3">
             <span className="w-1.5 h-1.5 rounded-full bg-[#cda434]" />
-            <span className="text-[10px] tracking-[0.25em] uppercase text-white/80 font-medium">
-              Handcrafted in Nepal
+            <span className="text-[11px] font-bold uppercase tracking-[0.25em] text-[#cda434]">
+              Kathmandu Atelier
             </span>
           </div>
           <h1
-            className="text-4xl sm:text-5xl md:text-6xl font-bold uppercase tracking-tight text-white mb-6"
+            className="text-4xl sm:text-5xl md:text-6xl font-bold uppercase tracking-tight mb-4"
             style={{ fontFamily: "'Georgia', 'Times New Roman', serif" }}
           >
-            The Art of Modern Nepali Couture
+            Our Story
           </h1>
-          <p className="text-sm sm:text-base text-gray-300 font-light max-w-xl mx-auto leading-relaxed">
-            Where rich Himalayan artisanal heritage meets contemporary silhouettes, designed for life's celebratory moments.
+          <p className="text-xs sm:text-sm text-gray-300 font-light max-w-lg mx-auto leading-relaxed">
+            Born from a devotion to Nepal&apos;s rich textile heritage, bespoke silhouettes, and the art of celebratory dressing.
           </p>
         </div>
       </div>
 
-      {/* Main Story Content */}
-      <div className="content-container max-w-4xl mx-auto py-16 sm:py-24 px-4">
+      {/* Main Philosophy */}
+      <div className="content-container max-w-5xl mx-auto py-20 px-4">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center mb-20">
           <div>
-            <span className="text-[11px] uppercase tracking-[0.2em] text-[#cda434] font-semibold block mb-2">
-              Our Heritage
+            <span className="text-[10px] font-bold tracking-[0.2em] uppercase text-gray-400 block mb-2">
+              The Atelier Philosophy
             </span>
             <h2
-              className="text-2xl sm:text-3xl font-bold text-black uppercase mb-4 leading-tight"
+              className="text-3xl sm:text-4xl font-bold text-black uppercase tracking-tight mb-6 leading-snug"
               style={{ fontFamily: "'Georgia', 'Times New Roman', serif" }}
             >
-              Born from a Love of Timeless Silhouettes
+              Where Ancient Craft Meets Contemporary Grace
             </h2>
-            <p className="text-xs sm:text-sm text-gray-600 font-light leading-relaxed mb-4">
-              Founded with the vision to celebrate the finesse of traditional textiles, Sasa by Sakshi curates premium Kurtha sets, festive ensembles, and daily essentials crafted with meticulous attention to detail.
+            <div className="w-12 h-[2px] bg-[#cda434] mb-6" />
+            <p className="text-sm text-gray-600 font-light leading-relaxed mb-4">
+              At Sasa by Sakshi, we believe ethnic couture should feel as sublime as it looks. Every Kurtha set in our boutique is conceptualized in our Kathmandu design studio, balancing timeless royal motifs with silhouettes tailored for the modern woman.
             </p>
-            <p className="text-xs sm:text-sm text-gray-600 font-light leading-relaxed">
-              Every garment is designed in Kathmandu, blending luxurious fabrics—from chanderi silks and organza to pure hand-spun cottons—with intricate threadwork and bespoke cuts.
+            <p className="text-sm text-gray-600 font-light leading-relaxed">
+              From delicate thread zardozi on tissue organza to breathable daily Chanderi cottons, each piece honors the artisan hands that cut, sew, and embellish it.
             </p>
           </div>
-          <div className="aspect-[4/5] bg-[#f6f5f3] overflow-hidden rounded-sm shadow-md">
+          <div className="relative aspect-4/5 rounded-sm overflow-hidden bg-[#faf9f6] border border-gray-200">
             <img
-              src="https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?w=1000&q=85"
-              alt="Nepali Craftsmanship"
+              src="https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?w=1000&q=80"
+              alt="Artisanal Kurtha Crafting"
               className="w-full h-full object-cover"
             />
           </div>
         </div>
 
-        {/* 3 Pillars of Sasa */}
+        {/* Brand Values */}
         <div className="border-t border-b border-gray-100 py-16 mb-20">
-          <div className="text-center mb-12">
-            <span className="text-[10px] tracking-[0.2em] uppercase text-gray-400 font-semibold block mb-1">
-              Our Core Philosophy
+          <div className="text-center max-w-xl mx-auto mb-12">
+            <span className="text-[10px] font-bold tracking-[0.2em] uppercase text-gray-400 block mb-2">
+              Our Core Pillars
             </span>
             <h3
               className="text-2xl font-bold text-black uppercase"
@@ -81,8 +83,10 @@ export default function AboutPage() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
-            <div className="p-6 bg-[#faf9f6] border border-gray-100">
-              <span className="text-3xl mb-3 block">🪡</span>
+            <div className="p-6 bg-[#faf9f6] border border-gray-100 rounded-lg">
+              <div className="w-12 h-12 mx-auto mb-4 rounded-full bg-[#cda434]/10 text-[#cda434] flex items-center justify-center">
+                <Scissors className="w-5 h-5" />
+              </div>
               <h4 className="text-sm font-bold uppercase tracking-wider text-black mb-2">
                 Artisanal Tailoring
               </h4>
@@ -90,8 +94,10 @@ export default function AboutPage() {
                 Empowering local master tailors and artisans in Kathmandu through fair ethical craftsmanship.
               </p>
             </div>
-            <div className="p-6 bg-[#faf9f6] border border-gray-100">
-              <span className="text-3xl mb-3 block">🌿</span>
+            <div className="p-6 bg-[#faf9f6] border border-gray-100 rounded-lg">
+              <div className="w-12 h-12 mx-auto mb-4 rounded-full bg-[#cda434]/10 text-[#cda434] flex items-center justify-center">
+                <Leaf className="w-5 h-5" />
+              </div>
               <h4 className="text-sm font-bold uppercase tracking-wider text-black mb-2">
                 Pure Natural Fabrics
               </h4>
@@ -99,8 +105,10 @@ export default function AboutPage() {
                 Hand-picked mulberry silks, breathable pure cottons, and rich georgettes selected for exceptional comfort.
               </p>
             </div>
-            <div className="p-6 bg-[#faf9f6] border border-gray-100">
-              <span className="text-3xl mb-3 block">✨</span>
+            <div className="p-6 bg-[#faf9f6] border border-gray-100 rounded-lg">
+              <div className="w-12 h-12 mx-auto mb-4 rounded-full bg-[#cda434]/10 text-[#cda434] flex items-center justify-center">
+                <Sparkles className="w-5 h-5" />
+              </div>
               <h4 className="text-sm font-bold uppercase tracking-wider text-black mb-2">
                 Timeless Elegance
               </h4>

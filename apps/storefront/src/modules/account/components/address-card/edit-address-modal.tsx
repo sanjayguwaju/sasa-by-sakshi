@@ -63,9 +63,9 @@ const EditAddress: React.FC<EditAddressProps> = ({
     <>
       <div
         className={clx(
-          "border rounded-rounded p-5 min-h-[220px] h-full w-full flex flex-col justify-between transition-colors",
+          "border border-neutral-200/80 bg-white hover:border-[#cda434]/60 rounded-xl p-6 min-h-[210px] h-full w-full flex flex-col justify-between transition-all duration-200 shadow-2xs",
           {
-            "border-gray-900": isActive,
+            "border-black ring-1 ring-black": isActive,
           }
         )}
         data-testid="address-container"
